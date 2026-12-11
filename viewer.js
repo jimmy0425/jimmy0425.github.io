@@ -546,19 +546,8 @@ function drawPaddleText(pageIndex, imgEl, targetLayer) {
   pageData.forEach((block) => {
     if (block.label === 'image' || !block.content) return;
 
-    // --- 특정 단어 6개 제외 로직 추가 ---
-    let contentText = block.content;
-    const excludeWords = [
-      '<table>',
-      '<tr>',
-      '<td>',
-      '</td>',
-      '</tr>',
-      '</table>',
-    ];
-    excludeWords.forEach((word) => {
-      contentText = contentText.split(word).join('');
-    });
+    // --- 모든 <...> 형태의 태그 제거 ---
+    let contentText = block.content.replace(/<[^>]*>/g, '');
 
     // 태그를 제외한 후 텍스트가 비어있다면 해당 박스는 생성하지 않음
     if (!contentText.trim()) return;
